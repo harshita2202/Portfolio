@@ -7,15 +7,16 @@ import {
   FaMapMarkerAlt,
   FaUserGraduate,
   FaBriefcase,
-  FaLaptopCode
+  FaLaptopCode,
 } from 'react-icons/fa';
 
 export default function About() {
-  useEffect(() => { AOS.init({ duration: 800 }); }, []);
+  useEffect(() => {
+    AOS.init({ duration: 800 });
+  }, []);
 
   return (
     <section id="about" style={{ background: 'var(--bg2)' }}>
-      
       <h2 className="section-title">
         About <span>Me</span>
       </h2>
@@ -29,7 +30,6 @@ export default function About() {
           flexWrap: 'wrap',
         }}
       >
-        
         {/* Profile Icon Circle */}
         <div
           style={{
@@ -49,7 +49,6 @@ export default function About() {
 
         {/* Content */}
         <div style={{ flex: 1, minWidth: '260px' }}>
-          
           <p
             style={{
               fontSize: '1.1rem',
@@ -58,9 +57,7 @@ export default function About() {
               marginBottom: '20px',
             }}
           >
-            I am a B.Tech CSE student with a passion for Cybersecurity, Backend Development, and Web Development. I enjoy coding, working on both backend and frontend systems,
-             and managing databases. Always eager to learn, 
-            I have gained hands-on experience through projects and hackathons. With strong problem-solving skills, I am excited about building innovative tech solutions.
+            I&apos;ve always been the kind of person who gets curious about how things work and then ends up trying to build them myself. I enjoy experimenting with ideas, and figuring things out when the first attempt inevitably doesn&apos;t work. My projects and internship experiences have taught me that I enjoy software development not just for writing code, but for the process of turning an idea into something people can actually use. I&apos;m looking for opportunities to keep learning, take on challenging problems, and grow into a strong software engineer.
           </p>
 
           {/* Info Section */}
@@ -72,9 +69,9 @@ export default function About() {
             }}
           >
             {[
-              [<FaMapMarkerAlt />, 'Location', 'India'],
-              [<FaUserGraduate />, 'Status', 'Student'],
-              [<FaBriefcase />, 'Available', 'For Internships'],
+              [<FaMapMarkerAlt key="loc" />, 'Location', 'Jaipur, India'],
+              [<FaUserGraduate key="edu" />, 'Education', 'B.Tech 2027 • JKLU (7.82 CGPA)'],
+              [<FaBriefcase key="work" />, 'Open To', 'Software Engineering & Internships'],
             ].map(([icon, label, val]) => (
               <div
                 key={label}
@@ -84,8 +81,6 @@ export default function About() {
                   gap: '10px',
                 }}
               >
-                
-                {/* Icon */}
                 <span
                   style={{
                     color: 'var(--accent)',
@@ -95,7 +90,6 @@ export default function About() {
                   {icon}
                 </span>
 
-                {/* Text */}
                 <div>
                   <p
                     style={{
@@ -109,14 +103,11 @@ export default function About() {
                     {val}
                   </p>
                 </div>
-
               </div>
             ))}
           </div>
-
         </div>
       </div>
-
     </section>
   );
 }

@@ -2,25 +2,45 @@ import { useEffect } from 'react';
 import AOS from 'aos';
 
 const skills = {
-  'Programming Languages': ['C', 'Java', 'JavaScript'],
+  'Languages': ['Java', 'C', 'JavaScript'],
 
-  'Web Development': [
-    'HTML',
-    'CSS',
-    'React.js',
+  'Core CS': [
+    'Data Structures & Algorithms',
+    'OOP',
+    'DBMS',
+    'SQL',
+    'Exception Handling',
+  ],
+
+  'Software Engineering': [
+    'SDLC',
+    'Requirements Engineering',
+    'Software Design',
+    'UML',
+    'OOAD',
+    'Software Testing',
+  ],
+
+  'Backend': [
+    'Spring Boot',
     'Node.js',
     'Express.js',
-    'Spring Boot',
+    'REST APIs',
+    'JWT',
     'Maven',
   ],
 
-  'Databases': ['MySQL', 'MongoDB', 'PostgreSQL', 'Redis'],
+  'Frontend': ['React.js', 'HTML', 'CSS'],
 
-  'Tools & Technologies': ['Git', 'GitHub', 'VS Code', 'Cursor'],
+  'Databases': ['MySQL', 'PostgreSQL', 'MongoDB'],
+
+  'Tools': ['Git', 'GitHub', 'VS Code'],
 };
 
 export default function Skills() {
-  useEffect(() => { AOS.init({ duration: 800 }); }, []);
+  useEffect(() => {
+    AOS.init({ duration: 800 });
+  }, []);
 
   return (
     <section id="skills" style={{ background: 'var(--bg)' }}>
@@ -29,7 +49,7 @@ export default function Skills() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-        gap: '32px',
+        gap: '24px',
       }}>
         {Object.entries(skills).map(([cat, list]) => (
           <div
@@ -39,12 +59,12 @@ export default function Skills() {
               background: 'var(--card)',
               border: '1px solid var(--border)',
               borderRadius: '12px',
-              padding: '28px',
+              padding: '24px',
             }}
           >
             <h3 style={{
               color: 'var(--accent)',
-              marginBottom: '20px',
+              marginBottom: '18px',
               fontSize: '1.1rem',
               fontWeight: 700,
             }}>
@@ -59,7 +79,7 @@ export default function Skills() {
               flexWrap: 'wrap',
               gap: '10px',
             }}>
-              {list.map(skill => (
+              {list.map((skill) => (
                 <li
                   key={skill}
                   style={{
@@ -67,7 +87,7 @@ export default function Skills() {
                     border: '1px solid var(--border)',
                     borderRadius: '20px',
                     padding: '6px 14px',
-                    fontSize: '0.9rem',
+                    fontSize: '0.88rem',
                     color: 'var(--text2)',
                   }}
                 >
@@ -75,7 +95,6 @@ export default function Skills() {
                 </li>
               ))}
             </ul>
-
           </div>
         ))}
       </div>

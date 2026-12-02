@@ -4,8 +4,10 @@ import 'aos/dist/aos.css';
 import { FaCertificate } from 'react-icons/fa';
 
 const certs = [
-  { title: 'Java', issuer: 'SpringBoard', year: '2025', image: '/java.jpeg' },
-  { title: 'Cybersecurity', issuer: 'College', year: '2026', image: '/cyber.png' },
+  { title: 'Java Certification', issuer: 'SpringBoard', year: '2025', image: '/java.jpeg' },
+  { title: 'Cybersecurity Certification', issuer: 'College', year: '2026' },
+  { title: 'German Language Course', issuer: 'NPTEL', year: 'Completed' },
+  { title: 'Entrepreneur and IP Strategy', issuer: 'NPTEL', year: 'Completed' },
 ];
 
 export default function Certifications() {
@@ -14,15 +16,15 @@ export default function Certifications() {
   }, []);
 
   return (
-   <section
-  id="certifications"
-  style={{
-    background: 'var(--bg2)',
-    padding: '50px 8%',
-    margin: 0,
-  }}
->
-      <h2 className="section-title" style={{ margin: 0, marginBottom: '20px' }}>
+    <section
+      id="certifications"
+      style={{
+        background: 'var(--bg2)',
+        padding: '60px 8%',
+        margin: 0,
+      }}
+    >
+      <h2 className="section-title" style={{ margin: 0, marginBottom: '36px' }}>
         My <span>Certifications</span>
       </h2>
 
@@ -35,7 +37,7 @@ export default function Certifications() {
       >
         {certs.map((c, i) => (
           <div
-            key={i}
+            key={c.title}
             data-aos="zoom-in"
             data-aos-delay={i * 100}
             style={{
@@ -43,6 +45,8 @@ export default function Certifications() {
               border: '1px solid var(--border)',
               borderRadius: '12px',
               padding: '28px',
+              display: 'flex',
+              flexDirection: 'column',
               transition: 'transform 0.3s, border-color 0.3s',
             }}
             onMouseEnter={(e) => {
@@ -59,7 +63,7 @@ export default function Certifications() {
                 width: '44px',
                 height: '44px',
                 borderRadius: '10px',
-                background: '#1a1a4e',
+                background: 'rgba(127, 119, 221, 0.14)',
                 border: '1px solid var(--accent)',
                 display: 'flex',
                 alignItems: 'center',
@@ -72,9 +76,9 @@ export default function Certifications() {
 
             <h3
               style={{
-                fontSize: '0.98rem',
+                fontSize: '1rem',
                 marginBottom: '8px',
-                color: 'var(--text2)',
+                color: 'var(--text)',
                 fontWeight: 600,
                 lineHeight: 1.4,
               }}
@@ -85,9 +89,9 @@ export default function Certifications() {
             <p
               style={{
                 color: 'var(--accent)',
-                fontSize: '0.85rem',
+                fontSize: '0.88rem',
                 fontWeight: 600,
-                marginBottom: '2px',
+                marginBottom: '4px',
               }}
             >
               {c.issuer}
@@ -95,7 +99,7 @@ export default function Certifications() {
 
             <p
               style={{
-                color: '#aaaa',
+                color: 'var(--text2)',
                 fontSize: '0.82rem',
                 marginBottom: '16px',
               }}
@@ -103,32 +107,36 @@ export default function Certifications() {
               {c.year}
             </p>
 
-            <a
-              href={c.image}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-block',
-                padding: '6px 14px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                color: 'var(--accent)',
-                border: '1px solid var(--accent)',
-                borderRadius: '20px',
-                textDecoration: 'none',
-                transition: 'all 0.3s',
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.background = 'var(--accent)';
-                e.target.style.color = '#fff';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.background = 'transparent';
-                e.target.style.color = 'var(--accent)';
-              }}
-            >
-              View
-            </a>
+            {c.image && (
+              <div style={{ marginTop: 'auto' }}>
+                <a
+                  href={c.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-block',
+                    padding: '6px 14px',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    color: 'var(--accent)',
+                    border: '1px solid var(--accent)',
+                    borderRadius: '20px',
+                    textDecoration: 'none',
+                    transition: 'all 0.3s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.background = 'var(--accent)';
+                    e.target.style.color = '#fff';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.background = 'transparent';
+                    e.target.style.color = 'var(--accent)';
+                  }}
+                >
+                  View Certificate
+                </a>
+              </div>
+            )}
           </div>
         ))}
       </div>

@@ -5,27 +5,33 @@ import 'aos/dist/aos.css';
 
 const projects = [
   {
-    title: 'Intelligent API Abuse Detection System (WORKING)',
-    desc: 'Built a Spring Boot middleware to monitor API usage and detect abusive patterns. Integrated a ML model for anomaly detection and implemented JWT auth with severity-based responses.',
-    tech: ['Spring Boot', 'Java', 'Machine Learning', 'JWT', 'REST APIs'],
+    title: 'Intelligent API Abuse Detection System',
+    desc: 'Designed and developed a Spring Boot middleware to monitor and log API usage and identify abnormal application-layer behavior. Implemented detection logic for endpoint looping, excessive use of expensive APIs, and automated access patterns with severity-based responses, integrating a transformer-based anomaly detection model and JWT authentication.',
+    tech: ['Java', 'Spring Boot', 'REST APIs', 'JWT', 'Machine Learning'],
     github: 'https://github.com/AayanA20/intelligent-api-monitoring-system',
   },
   {
-    title: 'Phishing Shield – Cybersecurity Project',
-    desc: 'Developed a real-time phishing detection system with website categorization. Used ML models like XGBoost and Random Forest with a Flask API and Chrome Extension for real-time alerts.',
-    tech: ['Python', 'XGBoost', 'Random Forest', 'Flask', 'JavaScript', 'Chrome Extension'],
-    github: 'https://github.com/harshita2202/CyberProject',
+    title: 'AI Exam Proctoring System',
+    desc: 'Developed an automated online exam proctoring system to safeguard assessment integrity in real time. Features webcam-based face and gaze tracking, multiple-person detection, tab-switching and window-blur alerts, and automated violation logging for review.',
+    tech: ['Python', 'OpenCV', 'Computer Vision', 'React.js', 'Node.js'],
+    github: 'https://github.com/harshita2202',
   },
   {
     title: 'Event Vibes – College Event Moodboard',
-    desc: 'Full-stack platform where students share event photos, reactions, and comments. Features include authentication, media uploads, notifications.',
+    desc: 'Built a full-stack event-sharing platform for students to post event photos, reactions, and comments. Implemented authentication, media uploads, notifications, and database-backed content management structured across modular frontend, backend, and database layers.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Cloudinary'],
     github: 'https://github.com/harshita2202/Event-Vibes',
   },
   {
-    title: 'AI Shipshape Landing Page',
-    desc: 'Designed and developed a modern landing page with responsive UI, gradient visuals, and structured sections based on Figma design.',
-    tech: ['React', 'CSS', 'Figma', 'UI/UX'],
+    title: 'Phishing Shield – Cybersecurity Project',
+    desc: 'Developed a real-time phishing detection and website categorization system using machine-learning models and a Flask REST API. Built a Chrome extension for website analysis, real-time security alerts, category-based website blocking, and privacy-preserving local analysis.',
+    tech: ['Python', 'Flask', 'JavaScript', 'XGBoost', 'Random Forest'],
+    github: 'https://github.com/harshita2202/CyberProject',
+  },
+  {
+    title: 'AI Shipshape – Official Company Website',
+    desc: 'Contributed to the development of the official AI Shipshape company website during my internship, improving layout, usability, responsiveness, and visual consistency across full-stack frontend and backend components.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'CSS'],
     github: 'https://github.com/harshita2202/ai-shipshape-landing',
   },
 ];
@@ -34,17 +40,18 @@ function TiltCard({ children, style, aos, aosDelay }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    const node = ref.current;
+    if (!node) return;
 
-    VanillaTilt.init(ref.current, {
-      max: 15,
+    VanillaTilt.init(node, {
+      max: 12,
       speed: 400,
       glare: true,
-      'max-glare': 0.2,
-      scale: 1.05,
+      'max-glare': 0.18,
+      scale: 1.03,
     });
 
-    return () => ref.current?.vanillaTilt?.destroy();
+    return () => node?.vanillaTilt?.destroy();
   }, []);
 
   return (
@@ -66,23 +73,21 @@ export default function Projects() {
 
   return (
     <section id="projects" style={{ background: 'var(--bg2)' }}>
-      
       <h2 className="section-title">
         My <span>Projects</span>
       </h2>
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px,1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
         gap: '28px',
-        alignItems: 'stretch', 
+        alignItems: 'stretch',
       }}>
-        
         {projects.map((p, i) => (
           <TiltCard
-            key={i}
+            key={p.title}
             aos="fade-up"
-            aosDelay={i * 100}
+            aosDelay={i * 80}
             style={{
               background: 'var(--card)',
               border: '1px solid var(--border)',
@@ -91,16 +96,14 @@ export default function Projects() {
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
-              minHeight: '320px', 
+              minHeight: '320px',
             }}
           >
-            
             <div style={{ flexGrow: 1 }}>
-              
               <h3 style={{
-                fontSize: '1.2rem',
-                marginBottom: '10px',
-                color: 'var(--accent)'
+                fontSize: '1.18rem',
+                marginBottom: '12px',
+                color: 'var(--accent)',
               }}>
                 {p.title}
               </h3>
@@ -109,7 +112,7 @@ export default function Projects() {
                 color: 'var(--text2)',
                 fontSize: '0.92rem',
                 lineHeight: 1.7,
-                marginBottom: '16px'
+                marginBottom: '18px',
               }}>
                 {p.desc}
               </p>
@@ -118,9 +121,9 @@ export default function Projects() {
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: '8px',
-                marginBottom: '20px'
+                marginBottom: '20px',
               }}>
-                {p.tech.map(t => (
+                {p.tech.map((t) => (
                   <span key={t} style={{
                     background: 'transparent',
                     color: 'var(--accent)',
@@ -134,14 +137,12 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-
             </div>
 
-          
             <div style={{
               display: 'flex',
               gap: '12px',
-              marginTop: 'auto'
+              marginTop: 'auto',
             }}>
               <a
                 href={p.github}
@@ -157,10 +158,8 @@ export default function Projects() {
                 GitHub →
               </a>
             </div>
-
           </TiltCard>
         ))}
-
       </div>
     </section>
   );
