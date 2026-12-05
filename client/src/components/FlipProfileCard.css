@@ -1,45 +1,145 @@
-.flip-card {
-  width: 300px;
-  height: 300px;
-  perspective: 1000px;
-  cursor: pointer;
+.portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
 }
 
-.flip-inner {
+.portrait-frame {
+  position: relative;
+  width: 320px;
+  height: 390px;
+  perspective: 1200px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Subtle architectural offset border behind portrait */
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: transform 0.35s ease;
+}
+
+.portrait-frame:hover::before {
+  transform: translate(-4px, -4px);
+}
+
+.portrait-inner {
   width: 100%;
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.4,0.2,0.2,1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* BOTH SIDES COMMON */
-.flip-front,
-.flip-back {
+.portrait-frame.flipped .portrait-inner {
+  transform: rotateY(180deg);
+}
+
+.portrait-front,
+.portrait-back {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+  inset: 0;
+  border-radius: 10px;
   overflow: hidden;
   backface-visibility: hidden;
-
-  
-  border: 4px solid #8077e0;
-  box-shadow: 0 0 25px rgba(192, 132, 252, 0.6);
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 
-/* FRONT */
-.flip-front img,
-.flip-back img {
+.portrait-front {
+  background: var(--bg2);
+}
+
+.portrait-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-/* BACK */
-.flip-back {
+.portrait-back {
   transform: rotateY(180deg);
+  background: var(--card);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-  /* subtle purple overlay */
-  background: rgba(192, 132, 252, 0.15);
+.portrait-back-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.portrait-back-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.portrait-facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portrait-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.portrait-facts li span {
+  color: var(--muted);
+}
+
+.portrait-facts li strong {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.portrait-back-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.portrait-caption {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 520px) {
+  .portrait-frame {
+    width: min(280px, 82vw);
+    height: 340px;
+  }
+
+  .portrait-frame::before {
+    inset: 10px -10px -10px 10px;
+  }
 }

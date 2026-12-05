@@ -1,26 +1,24 @@
-//here I am creating a global theme system for dark and light mode for my portfolio
+import { createContext, useContext, useEffect, useState } from 'react';
 
-import { createContext, useContext, useState } from 'react';
-//I am using 3 special hooks here 
-//1. createcContext - to creata gloabl data storage
-//2. useContext - to access the global data 
-// 3. useState - store the theme
-const ThemeContext = createContext(); // making a global container , which will store the theme data  
+const ThemeContext = createContext();
 
-export const ThemeProvider = ({ children }) => {// it wraping the entire app , and all the childers with the theme 
-  const [dark, setDark] = useState(true);//the default state is dark; as "flase = light" & "true = dark"
-  const toggleTheme = () => setDark(prev => !prev);
-  //this flips the theme dark to light OR light to dark
+export const ThemeProvider = ({ children }) => {
+  // Light Warm Cream & Forest Green editorial default; user can toggle to Charcoal Dark anytime
+  const [dark, setDark] = useState(false);
+  const toggleTheme = () => setDark((prev) => !prev);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    document.body.style.background = dark ? '#111513' : '#f7f5f0';
+  }, [dark]);
+
   return (
-    //it makes dark and togglethme available to all components 
     <ThemeContext.Provider value={{ dark, toggleTheme }}>
-      
-
-      <div className={dark ? 'dark' : 'light'} style={{ minHeight: '100vh', background: 'var(--bg)' }}>
+      <div className={`app-shell ${dark ? 'dark' : 'light'}`}>
         {children}
       </div>
     </ThemeContext.Provider>
   );
 };
 
-export const useTheme = () => useContext(ThemeContext);//this is a custom hook 
+export const useTheme = () => useContext(ThemeContext);
