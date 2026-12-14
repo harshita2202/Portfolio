@@ -3,6 +3,12 @@ import { FaTimes, FaExternalLinkAlt } from 'react-icons/fa';
 import './Sections.css';
 
 const certs = [
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services (AWS)',
+    year: 'Dec 2026 - Dec 2029',
+    pdf: '/aws-cloud-practitioner.pdf',
+  },
   { title: 'Java Certification', issuer: 'SpringBoard', year: '2025', image: '/java.jpeg' },
   { title: 'Cybersecurity Certification', issuer: 'College', year: '2026' },
   {
